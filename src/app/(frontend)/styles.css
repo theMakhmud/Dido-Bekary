@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Tailwind theme: bridge CSS vars → utility classes ─── */
+@theme inline {
+  --color-background:          var(--background);
+  --color-foreground:          var(--foreground);
+  --color-card:                var(--card);
+  --color-card-foreground:     var(--card-foreground);
+  --color-popover:             var(--popover);
+  --color-popover-foreground:  var(--popover-foreground);
+  --color-primary:             var(--primary);
+  --color-primary-foreground:  var(--primary-foreground);
+  --color-secondary:           var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:               var(--muted);
+  --color-muted-foreground:    var(--muted-foreground);
+  --color-accent:              var(--accent);
+  --color-accent-foreground:   var(--accent-foreground);
+  --color-destructive:         var(--destructive);
+  --color-border:              var(--border);
+  --color-input:               var(--input);
+  --color-ring:                var(--ring);
+
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-md:  calc(var(--radius) * 0.8);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  /* ─── Brand palette (always available as Tailwind utilities) ─── */
+  --color-brand:       #5A857E;
+  --color-brand-strong: #47706A;
+  --color-brand-deep:  #2F4A46;
+  --color-sage:        #A7BAB6;
+  --color-olive:       #A7A98D;
+  --color-cream:       #F7F8F4;
+  --color-gold:        #A79677;
+  --color-rose:        #E0BDB5;
+  --color-ink:         #3D3A35;
+  --color-white:       #FFFFFF;
+}
+
+/* ─── Semantic tokens (shadcn mapping → brand colors) ─── */
+:root {
+  --radius: 0.75rem; /* 12px */
+
+  --background:              #F7F8F4; /* cream  */
+  --foreground:              #3D3A35; /* ink    */
+
+  --card:                    #FFFFFF;
+  --card-foreground:         #3D3A35;
+
+  --popover:                 #FFFFFF;
+  --popover-foreground:      #3D3A35;
+
+  --primary:                 #47706A; /* brand-strong — buttons, links */
+  --primary-foreground:      #FFFFFF; /* white on brand-strong = 5.5:1 ✓ */
+
+  --secondary:               #F7F8F4; /* cream bg for secondary buttons */
+  --secondary-foreground:    #47706A; /* brand-strong text */
+
+  --muted:                   #EEF0EB; /* slightly darker cream */
+  --muted-foreground:        #A7A98D; /* olive */
+
+  --accent:                  #A7BAB6; /* sage */
+  --accent-foreground:       #3D3A35;
+
+  --destructive:             oklch(0.577 0.245 27.325);
+  --destructive-foreground:  #FFFFFF;
+
+  --border:                  #A7BAB6; /* sage */
+  --input:                   #A7BAB6;
+  --ring:                    #5A857E; /* brand */
+}
+
+/* ─── Base layer (scoped to this CSS bundle) ─── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 18px; /* accessibility: ≥18px on mobile */
+    line-height: 1.6;
+    margin: 0;
+  }
+}
